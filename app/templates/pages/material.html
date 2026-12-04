@@ -1,0 +1,86 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ material.title }} — Syllab234{% endblock %}
+{% block content %}
+<section class="container material-detail-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/universities/{{ university.id }}/courses">Courses</a>
+        <span>/</span>
+        <a href="/universities/{{ university.id }}/courses/{{ course.id }}">{{ course.code }}</a>
+        <span>/</span>
+        <span>Material</span>
+    </nav>
+    <div class="material-detail-layout">
+        <article class="material-detail-main">
+            <span class="material-category">{{ material.material_type }}</span>
+            <h1>{{ material.title }}</h1>
+            <p class="material-course">
+                <a href="/universities/{{ university.id }}">{{ university.name }}</a>
+                · <a href="/universities/{{ university.id }}/courses/{{ course.id }}">{{ course.code }} — {{ course.title }}</a>
+            </p>
+            {% if material.description %}<p class="material-description">{{ material.description }}</p>{% endif %}
+            <div class="document-viewer">
+                {% if material.mime_type == "application/pdf" %}
+                    <iframe src="/materials/{{ material.id }}/file" title="PDF preview: {{ material.title }}" loading="lazy"></iframe>
+                {% elif material.mime_type.startswith("image/") %}
+                    <img src="/materials/{{ material.id }}/file" alt="{{ material.title }}">
+                {% elif material.mime_type == "text/plain" %}
+                    <iframe src="/materials/{{ material.id }}/file" title="Text preview: {{ material.title }}" loading="lazy"></iframe>
+                {% else %}
+                    <div class="viewer-fallback">
+                        <span class="viewer-file-icon">{{ material.mime_type.split("/")[-1]|upper }}</span>
+                        <p>This file type may not preview in your browser.</p>
+                        <a class="button-primary" href="/materials/{{ material.id }}/file" target="_blank" rel="noopener noreferrer">Open file ↗</a>
+                    </div>
+                {% endif %}
+            </div>
+        </article>
+        <aside class="material-detail-sidebar">
+            <div class="sidebar-card">
+                <span class="eyebrow">CONTRIBUTED BY</span>
+                <div class="contributor-profile">
+                    {% if material.uploader and material.uploader.image_url %}
+                        <img class="avatar avatar-image" src="{{ material.uploader.image_url }}" alt="">
+                    {% elif material.uploader %}
+                        <span class="avatar">{{ material.uploader.first_name[:1] }}{{ material.uploader.last_name[:1] }}</span>
+                    {% else %}
+                        <span class="avatar">S</span>
+                    {% endif %}
+                    <div>
+                        {% if material.uploader %}
+                            <strong>{{ material.uploader.first_name }} {{ material.uploader.last_name }}</strong>
+                            <span>@{{ material.uploader.username }}</span>
+                        {% else %}
+                            <strong>Syllab234 contributor</strong>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="sidebar-meta">Uploaded {{ material.created_at.strftime("%b %d, %Y") }}</p>
+                <p class="sidebar-meta">File · {{ material.original_filename }} · {{ (material.file_size / 1048576)|round(1) }} MB</p>
+                <button
+                    class="like-button like-button-detail{% if liked %} is-liked{% endif %}"
+                    type="button"
+                    data-like-url="/api/materials/{{ material.id }}/like"
+                    data-liked="{{ 'true' if liked else 'false' }}"
+                    aria-pressed="{{ 'true' if liked else 'false' }}"
+                >
+                    <span aria-hidden="true">♥</span>
+                    <span data-like-count>{{ like_count }}</span>
+                    <span data-like-label>{{ "Liked" if liked else "Like this material" }}</span>
+                </button>
+                {% if is_owner %}
+                    <div class="owner-actions">
+                        <a class="button-secondary" href="/materials/{{ material.id }}/edit">Edit details</a>
+                        <form action="/materials/{{ material.id }}/delete" method="post" data-confirm-delete>
+                            <button class="button-danger" type="submit">Delete material</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/materials.js" defer></script>
+{% endblock %}

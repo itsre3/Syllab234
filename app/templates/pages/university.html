@@ -60,8 +60,10 @@
                 <span class="eyebrow">ACADEMIC STRUCTURE</span>
                 <h2>Faculties and departments</h2>
             </div>
-
-            <span>{{ university.faculties|length }} faculties</span>
+            <div class="university-academic-actions">
+                <span>{{ university.faculties|length }} faculties</span>
+                <a class="button-secondary" href="/universities/{{ university.id }}/courses">Browse courses ↗</a>
+            </div>
         </div>
 
         <div class="faculty-list">

@@ -8,3 +8,5 @@ alembic
 pydantic-settings
 python-dotenv
 itsdangerous
+httpx
+boto3

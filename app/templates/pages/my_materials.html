@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}My materials — Syllab234{% endblock %}
+{% block content %}
+<section class="container catalog-page">
+    <header class="catalog-heading">
+        <span class="eyebrow">YOUR CONTRIBUTIONS</span>
+        <h1>My materials</h1>
+        <p>Manage the resources you have shared with students.</p>
+    </header>
+    <div class="section-heading material-section-heading">
+        <div><h2>Your uploads</h2></div>
+        <a class="button-primary" href="/materials/upload">Share a material</a>
+    </div>
+    {% if materials %}
+        <div class="material-grid">
+            {% for item in materials %}
+                {% include "components/material_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>You have not shared materials yet</h2>
+            <p>Choose a university course and add a resource for other students.</p>
+            <a class="button-primary" href="/universities">Browse universities</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/materials.js" defer></script>
+{% endblock %}

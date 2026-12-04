@@ -1,0 +1,54 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Courses at {{ university.name }} — Syllab234{% endblock %}
+{% block content %}
+<section class="container catalog-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/universities">Universities</a>
+        <span>/</span>
+        <a href="/universities/{{ university.id }}">{{ university.name }}</a>
+        <span>/</span>
+        <span>Courses</span>
+    </nav>
+    <header class="catalog-heading">
+        <span class="eyebrow">COURSE CATALOG</span>
+        <h1>{{ university.name }}</h1>
+        <p>Browse courses and find study materials shared by students.</p>
+    </header>
+    <form class="catalog-search" action="/universities/{{ university.id }}/courses" method="get">
+        <label class="sr-only" for="course-search">Search courses</label>
+        <input id="course-search" type="search" name="q" value="{{ query }}" placeholder="Search by course code or title">
+        <button class="button-primary" type="submit">Search</button>
+    </form>
+    <p class="catalog-result-count">{{ courses|length }} of {{ total_courses }} courses shown</p>
+    <div class="course-grid">
+        {% for course, material_count in courses %}
+            <a class="course-card" href="/universities/{{ university.id }}/courses/{{ course.id }}">
+                <span class="course-card-code">{{ course.code }}</span>
+                <h2>{{ course.title }}</h2>
+                {% if course.description %}<p>{{ course.description }}</p>{% endif %}
+                <span class="course-card-footer">
+                    {{ material_count }} {{ "material" if material_count == 1 else "materials" }}
+                    <span aria-hidden="true">↗</span>
+                </span>
+            </a>
+        {% else %}
+            <div class="empty-state">
+                <h2>No courses found</h2>
+                <p>Try a different search or check back when courses are added.</p>
+            </div>
+        {% endfor %}
+    </div>
+    {% if total_pages > 1 %}
+        <nav class="pagination" aria-label="Course pages">
+            {% if page > 1 %}
+                <a class="button-secondary" href="?q={{ query|urlencode }}&amp;page={{ page - 1 }}">← Previous</a>
+            {% endif %}
+            <span>Page {{ page }} of {{ total_pages }}</span>
+            {% if page < total_pages %}
+                <a class="button-secondary" href="?q={{ query|urlencode }}&amp;page={{ page + 1 }}">Next →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</section>
+{% endblock %}

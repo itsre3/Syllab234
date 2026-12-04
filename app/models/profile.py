@@ -15,9 +15,16 @@ class Profile(TimestampMixin, Base):
     first_name: Mapped[str] = mapped_column(String(100), nullable=False)
     last_name: Mapped[str] = mapped_column(String(100), nullable=False)
     username: Mapped[str] = mapped_column(String(30), unique=True, index=True, nullable=False)
+    image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     university_id: Mapped[int | None] = mapped_column(ForeignKey("universities.id", ondelete="SET NULL"), nullable=True)
     department_id: Mapped[int | None] = mapped_column(ForeignKey("departments.id", ondelete="SET NULL"), nullable=True)
     profile_completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     university = relationship("University", back_populates="profiles")
     department = relationship("Department", back_populates="profiles")
     materials = relationship("Material", back_populates="uploader")
+    material_likes = relationship(
+        "MaterialLike",
+        back_populates="profile",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )

@@ -1,0 +1,47 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ course.code }} — {{ university.name }} — Syllab234{% endblock %}
+{% block content %}
+<section class="container catalog-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/universities">Universities</a>
+        <span>/</span>
+        <a href="/universities/{{ university.id }}">{{ university.name }}</a>
+        <span>/</span>
+        <a href="/universities/{{ university.id }}/courses">Courses</a>
+        <span>/</span>
+        <span>{{ course.code }}</span>
+    </nav>
+    <header class="course-detail-heading">
+        <span class="course-card-code">{{ course.code }}</span>
+        <h1>{{ course.title }}</h1>
+        <a href="/universities/{{ university.id }}/courses">{{ university.name }}</a>
+        {% if course.description %}<p>{{ course.description }}</p>{% endif %}
+    </header>
+    <div class="section-heading material-section-heading">
+        <div>
+            <span class="eyebrow">SHARED BY STUDENTS</span>
+            <h2>Course materials</h2>
+        </div>
+        <a class="button-primary" href="/materials/upload?university_id={{ university.id }}&course_id={{ course.id }}">
+            Share a material <span aria-hidden="true">↗</span>
+        </a>
+    </div>
+    {% if materials %}
+        <div class="material-grid">
+            {% for item in materials %}
+                {% include "components/material_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No materials yet</h2>
+            <p>Be the first to share useful notes or past questions for this course.</p>
+            <a class="button-secondary" href="/materials/upload?university_id={{ university.id }}&course_id={{ course.id }}">Upload a material</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/materials.js" defer></script>
+{% endblock %}

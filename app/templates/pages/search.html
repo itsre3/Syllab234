@@ -33,7 +33,7 @@
             </div>
             <div class="results-grid">
                 {% for result in results %}
-                    <article class="result-tile">
+                    <a class="result-tile" href="{% if result.type == 'university' %}/universities/{{ result.id }}{% elif result.type == 'course' %}/universities/{{ result.university_id }}/courses/{{ result.id }}{% elif result.type == 'material' %}/materials/{{ result.id }}{% else %}#{% endif %}">
                         <span class="tile-abbreviation">
                             {{ result.university_abbreviation or result.code or result.type|upper }}
                         </span>
@@ -53,7 +53,7 @@
                                 <p>Study material</p>
                             {% endif %}
                         </div>
-                    </article>
+                    </a>
                 {% else %}
                     <p class="empty-results">No matching results found.</p>
                 {% endfor %}

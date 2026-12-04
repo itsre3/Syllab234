@@ -20,5 +20,6 @@ class Settings(BaseSettings):
     S3_BUCKET: str
 
     SECRET_KEY: str 
+    NEON_AUTH_BASE_URL: str = ""
 
 settings = Settings()

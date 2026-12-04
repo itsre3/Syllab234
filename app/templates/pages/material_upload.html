@@ -1,0 +1,75 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Upload a course material — Syllab234{% endblock %}
+{% block content %}
+<section class="container form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/materials">Materials</a><span>/</span><span>Upload</span>
+    </nav>
+    <header class="catalog-heading">
+        <span class="eyebrow">SHARE KNOWLEDGE</span>
+        <h1>Upload a course material.</h1>
+        <p>Help students at your university find useful, course-specific resources.</p>
+    </header>
+    {% if not current_user %}
+        <div class="notice-box" role="status">
+            Sign in with your Syllab234 account before submitting. Authenticated uploads need Neon Auth configured on the server.
+        </div>
+    {% endif %}
+    <form class="material-form" action="/materials/upload" method="post" enctype="multipart/form-data">
+        <div class="form-field">
+            <label for="university-id">University</label>
+            <select id="university-id" name="university_id" required>
+                <option value="">Select a university</option>
+                {% for university in universities %}
+                    <option value="{{ university.id }}" {% if request.query_params.get("university_id") == university.id|string %}selected{% endif %}>{{ university.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="course-search">Find a course</label>
+            <input id="course-search" type="search" placeholder="Search course code or title">
+            <small>Choose the university first. Search results are limited to that university.</small>
+        </div>
+        <div class="form-field">
+            <label for="course-id">Course</label>
+            <select id="course-id" name="course_id" required data-courses-url="/api/universities">
+                <option value="">Choose a university first</option>
+            </select>
+            <small id="course-load-status" aria-live="polite"></small>
+        </div>
+        <div class="form-field">
+            <label for="material-title">Material title</label>
+            <input id="material-title" name="title" type="text" maxlength="255" required placeholder="e.g. Introduction to Organic Chemistry notes">
+        </div>
+        <div class="form-field">
+            <label for="material-type">Category</label>
+            <select id="material-type" name="material_type" required>
+                {% for option in categories %}
+                    <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="material-description">Description <span>(optional)</span></label>
+            <textarea id="material-description" name="description" rows="4" maxlength="5000" placeholder="Add context that will help other students."></textarea>
+        </div>
+        <div class="form-field">
+            <label for="material-file">File</label>
+            <input
+                id="material-file"
+                name="file"
+                type="file"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg"
+                required
+            >
+            <small>PDF, Office documents, text, PNG, or JPEG. Maximum file size: 20 MB.</small>
+        </div>
+        <p class="form-error" id="upload-error" role="alert" hidden></p>
+        <button class="button-primary" type="submit">Upload material <span aria-hidden="true">↗</span></button>
+    </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/materials.js" defer></script>
+{% endblock %}

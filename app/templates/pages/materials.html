@@ -1,0 +1,50 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Study materials — Syllab234{% endblock %}
+{% block content %}
+<section class="container catalog-page">
+    <header class="catalog-heading">
+        <span class="eyebrow">COMMUNITY LIBRARY</span>
+        <h1>Find your next study resource.</h1>
+        <p>Explore notes, past questions, and study materials from university courses.</p>
+    </header>
+    <form class="material-filters" action="/materials" method="get">
+        <label class="sr-only" for="material-query">Search materials</label>
+        <input id="material-query" type="search" name="q" value="{{ query }}" placeholder="Search title, course, or university">
+        <label class="sr-only" for="material-university">University</label>
+        <select id="material-university" name="university_id">
+            <option value="">All universities</option>
+            {% for university in universities %}
+                <option value="{{ university.id }}" {% if university_id == university.id %}selected{% endif %}>{{ university.name }}</option>
+            {% endfor %}
+        </select>
+        <label class="sr-only" for="material-category">Category</label>
+        <select id="material-category" name="category">
+            <option value="">All categories</option>
+            {% for option in categories %}
+                <option value="{{ option }}" {% if category == option %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+        <button class="button-primary" type="submit">Filter</button>
+    </form>
+    <div class="section-heading material-section-heading">
+        <div><span class="eyebrow">LATEST CONTRIBUTIONS</span><h2>Study materials</h2></div>
+        <a class="button-secondary" href="/materials/upload">Upload a material</a>
+    </div>
+    {% if materials %}
+        <div class="material-grid">
+            {% for item in materials %}
+                {% include "components/material_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No materials match those filters</h2>
+            <p>Try another search, or choose a course to share the first resource.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/materials.js" defer></script>
+{% endblock %}

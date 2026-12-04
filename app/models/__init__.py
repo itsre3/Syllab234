@@ -6,3 +6,4 @@ from .department import Department
 from .course import Course
 from .departmental_curriculum import DepartmentalCurriculum
 from .material import Material
+from .material_like import MaterialLike

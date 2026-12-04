@@ -114,7 +114,7 @@ async def search_academics(
 
     if category in ("all", "courses"):
         stmt = select(
-            Course, University.name, University.abbreviation
+            Course, University.id, University.name, University.abbreviation
         ).join(
             University, Course.university_id == University.id
         ).where(
@@ -131,7 +131,7 @@ async def search_academics(
         if university_id:
             stmt = stmt.where(Course.university_id == university_id)
 
-        for item, university_name, university_abbreviation in (
+        for item, university_id, university_name, university_abbreviation in (
             await db.execute(stmt.limit(100))
         ).all():
             results.append({
@@ -139,20 +139,32 @@ async def search_academics(
                 "id": item.id,
                 "name": item.title,
                 "code": item.code,
+                "university_id": university_id,
                 "university_name": university_name,
                 "university_abbreviation": university_abbreviation
             })
 
     if category in ("all", "materials"):
         stmt = select(
-            Material, University.name, University.abbreviation
+            Material, University.id, University.name, University.abbreviation,
+            Course.code, Course.title
         ).join(
             University, Material.university_id == University.id
+        ).join(
+            Course,
+            and_(
+                Material.course_id == Course.id,
+                Material.university_id == Course.university_id,
+            )
         ).where(
+            Material.is_approved.is_(True),
             matches_all_terms(
                 terms,
                 Material.title,
                 Material.description,
+                Material.material_type,
+                Course.code,
+                Course.title,
                 University.name,
                 University.abbreviation
             )
@@ -161,13 +173,16 @@ async def search_academics(
         if university_id:
             stmt = stmt.where(Material.university_id == university_id)
 
-        for item, university_name, university_abbreviation in (
+        for item, university_id, university_name, university_abbreviation, course_code, course_title in (
             await db.execute(stmt.limit(100))
         ).all():
             results.append({
                 "type": "material",
                 "id": item.id,
                 "name": item.title,
+                "code": course_code,
+                "course_title": course_title,
+                "university_id": university_id,
                 "university_name": university_name,
                 "university_abbreviation": university_abbreviation
             })

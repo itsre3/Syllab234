@@ -1,0 +1,40 @@
+<article class="material-card">
+    <a class="material-card-link" href="/materials/{{ item.material.id }}">
+        <div class="material-card-top">
+            <span class="material-category">{{ item.material.material_type }}</span>
+            <span class="material-filetype">{{ item.material.mime_type.split("/")[-1]|upper }}</span>
+        </div>
+        <h3>{{ item.material.title }}</h3>
+        <p class="material-course">
+            {{ item.material.course.code }} · {{ item.material.course.title }}
+        </p>
+        <div class="material-contributor">
+            {% if item.material.uploader %}
+                {% set contributor = item.material.uploader %}
+                {% if contributor.image_url %}
+                    <img class="avatar avatar-image" src="{{ contributor.image_url }}" alt="">
+                {% else %}
+                    <span class="avatar">{{ contributor.first_name[:1] }}{{ contributor.last_name[:1] }}</span>
+                {% endif %}
+                <span>{{ contributor.first_name }} {{ contributor.last_name }}</span>
+            {% else %}
+                <span class="avatar">S</span>
+                <span>Syllab234 contributor</span>
+            {% endif %}
+            <time datetime="{{ item.material.created_at.isoformat() }}">
+                {{ item.material.created_at.strftime("%b %d, %Y") }}
+            </time>
+        </div>
+    </a>
+    <button
+        class="like-button{% if item.liked %} is-liked{% endif %}"
+        type="button"
+        data-like-url="/api/materials/{{ item.material.id }}/like"
+        data-liked="{{ 'true' if item.liked else 'false' }}"
+        aria-pressed="{{ 'true' if item.liked else 'false' }}"
+        aria-label="{{ 'Unlike' if item.liked else 'Like' }} {{ item.material.title }}"
+    >
+        <span aria-hidden="true">♥</span>
+        <span data-like-count>{{ item.like_count }}</span>
+    </button>
+</article>

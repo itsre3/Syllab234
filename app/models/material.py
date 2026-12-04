@@ -21,3 +21,9 @@ class Material(TimestampMixin, Base):
     university = relationship("University", back_populates="materials")
     course = relationship("Course", back_populates="materials")
     uploader = relationship("Profile", back_populates="materials")
+    likes = relationship(
+        "MaterialLike",
+        back_populates="material",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )

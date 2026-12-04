@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Edit {{ material.title }} — Syllab234{% endblock %}
+{% block content %}
+<section class="container form-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/materials/{{ material.id }}">Material</a><span>/</span><span>Edit</span>
+    </nav>
+    <header class="catalog-heading">
+        <span class="eyebrow">YOUR CONTRIBUTION</span>
+        <h1>Edit material details.</h1>
+        <p>{{ material.course.code }} · {{ material.course.title }} · {{ material.course.university.name }}</p>
+    </header>
+    <form class="material-form" action="/materials/{{ material.id }}/edit" method="post">
+        <div class="form-field">
+            <label for="material-title">Material title</label>
+            <input id="material-title" name="title" type="text" maxlength="255" required value="{{ material.title }}">
+        </div>
+        <div class="form-field">
+            <label for="material-description">Description</label>
+            <textarea id="material-description" name="description" rows="5" maxlength="5000">{{ material.description or "" }}</textarea>
+        </div>
+        <button class="button-primary" type="submit">Save changes</button>
+    </form>
+</section>
+{% endblock %}
