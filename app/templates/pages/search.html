@@ -1,0 +1,64 @@
+{% extends "layouts/base.html" %}
+{% block title %}Search — Syllab234{% endblock %}
+{% block content %}
+<section class="container search-page">
+    <div class="search-heading">
+        <span class="eyebrow">ACADEMIC DISCOVERY</span>
+        <h1>Find what you're looking for.</h1>
+        <p>Discover universities, faculties, departments, courses and study materials.</p>
+    </div>
+    <form action="/search" method="get" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search anything..."
+            autofocus
+        >
+        <select name="category">
+            <option value="all" {% if category == "all" %}selected{% endif %}>Everything</option>
+            <option value="universities" {% if category == "universities" %}selected{% endif %}>Universities</option>
+            <option value="faculties" {% if category == "faculties" %}selected{% endif %}>Faculties</option>
+            <option value="departments" {% if category == "departments" %}selected{% endif %}>Departments</option>
+            <option value="courses" {% if category == "courses" %}selected{% endif %}>Courses</option>
+            <option value="materials" {% if category == "materials" %}selected{% endif %}>Materials</option>
+        </select>
+        <button type="submit">Search ↗</button>
+    </form>
+    {% if query %}
+        <div class="search-results">
+            <div class="results-header">
+                <span>{{ results|length }} results</span>
+                <span>for "{{ query }}"</span>
+            </div>
+            <div class="results-grid">
+                {% for result in results %}
+                    <article class="result-tile">
+                        <span class="tile-abbreviation">
+                            {{ result.university_abbreviation or result.code or result.type|upper }}
+                        </span>
+                        <div class="tile-main">
+                            <h2>{{ result.name }}</h2>
+                            {% if result.type == "department" and result.faculty_name %}
+                                <p>{{ result.faculty_name }}</p>
+                            {% elif result.type == "university" %}
+                                <p>University</p>
+                            {% elif result.type == "faculty" %}
+                                <p>Faculty</p>
+                            {% elif result.type == "department" %}
+                                <p>Department</p>
+                            {% elif result.type == "course" %}
+                                <p>{{ result.code }}</p>
+                            {% elif result.type == "material" %}
+                                <p>Study material</p>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% else %}
+                    <p class="empty-results">No matching results found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

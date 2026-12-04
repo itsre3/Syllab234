@@ -1,0 +1,107 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ university.name }} — Syllab234{% endblock %}
+
+{% block content %}
+<section class="container university-page">
+
+    <div class="university-hero">
+        <div class="university-heading">
+            <span class="eyebrow">{{ university.abbreviation }}</span>
+            <h1>{{ university.name }}</h1>
+
+            {% if university.location %}
+                <p>{{ university.location }}</p>
+            {% endif %}
+        </div>
+
+        {% if university.image_url %}
+            <img
+                src="{{ university.image_url }}"
+                alt="{{ university.name }} campus"
+                class="university-image"
+            >
+        {% endif %}
+
+        {% if university.description %}
+            <p class="university-description">{{ university.description }}</p>
+        {% endif %}
+
+        <div class="university-meta">
+            {% if university.institution_type %}
+                <div>
+                    <span>Institution type</span>
+                    <strong>{{ university.institution_type }}</strong>
+                </div>
+            {% endif %}
+
+            {% if university.established_year %}
+                <div>
+                    <span>Established</span>
+                    <strong>{{ university.established_year }}</strong>
+                </div>
+            {% endif %}
+
+            {% if university.website %}
+                <div>
+                    <span>Website</span>
+                    <a href="{{ university.website }}" target="_blank" rel="noopener noreferrer">
+                        Visit website ↗
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="university-academics">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ACADEMIC STRUCTURE</span>
+                <h2>Faculties and departments</h2>
+            </div>
+
+            <span>{{ university.faculties|length }} faculties</span>
+        </div>
+
+        <div class="faculty-list">
+            {% for faculty in university.faculties %}
+                <details class="faculty-item">
+                    <summary>
+                        <div class="faculty-info">
+                            <strong>{{ faculty.name }}</strong>
+
+                            {% if faculty.abbreviation %}
+                                <span>{{ faculty.abbreviation }}</span>
+                            {% endif %}
+                        </div>
+
+                        <span class="expand-icon">+</span>
+                    </summary>
+
+                    <div class="department-list">
+                        {% for department in faculty.departments %}
+                            <a
+                                href="/departments/{{ department.id }}"
+                                class="department-link"
+                            >
+                                <span>{{ department.name }}</span>
+                                <span>↗</span>
+                            </a>
+                        {% else %}
+                            <p class="empty-message">
+                                No departments available yet.
+                            </p>
+                        {% endfor %}
+                    </div>
+                </details>
+            {% else %}
+                <p class="empty-message">
+                    No faculties have been added yet.
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+
+</section>
+{% endblock %}

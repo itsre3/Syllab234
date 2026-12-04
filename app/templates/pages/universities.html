@@ -1,0 +1,105 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Universities — Syllab234{% endblock %}
+
+{% block content %}
+<section class="container universities-page">
+
+    <div class="universities-heading">
+        <span class="eyebrow">ACADEMIC DIRECTORY</span>
+        <h1>Explore universities.</h1>
+        <p>Discover universities and explore their academic communities.</p>
+    </div>
+
+    <div class="university-search">
+        <input
+            type="search"
+            id="universitySearch"
+            placeholder="Search universities..."
+            autocomplete="off"
+            aria-label="Search universities"
+        >
+        <span id="universityCount">{{ universities|length }} universities</span>
+    </div>
+
+    <div class="universities-grid" id="universitiesGrid">
+        {% for university in universities %}
+            <a
+                href="/universities/{{ university.id }}"
+                class="university-card"
+                data-search="{{ university.name }} {{ university.abbreviation or '' }} {{ university.location or '' }}"
+            >
+                {% if university.image_url %}
+                    <img
+                        src="{{ university.image_url }}"
+                        alt="{{ university.name }} campus"
+                        class="university-card-image"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <div class="university-card-placeholder">
+                        {{ university.abbreviation or university.name[:2]|upper }}
+                    </div>
+                {% endif %}
+
+                <div class="university-card-content">
+                    {% if university.abbreviation %}
+                        <span class="university-abbreviation">
+                            {{ university.abbreviation }}
+                        </span>
+                    {% endif %}
+
+                    <h2>{{ university.name }}</h2>
+
+                    {% if university.location %}
+                        <p>{{ university.location }}</p>
+                    {% endif %}
+
+                    {% if university.description %}
+                        <p class="university-card-description">
+                            {{ university.description }}
+                        </p>
+                    {% endif %}
+
+                    <span class="university-card-link">
+                        Explore university ↗
+                    </span>
+                </div>
+            </a>
+        {% else %}
+            <p class="empty-message">No universities available yet.</p>
+        {% endfor %}
+    </div>
+
+    <p id="universityEmpty" class="empty-message" hidden>
+        No universities found. Try another search.
+    </p>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("universitySearch");
+    const cards = [...document.querySelectorAll(".university-card")];
+    const count = document.getElementById("universityCount");
+    const empty = document.getElementById("universityEmpty");
+
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const searchableText = card.dataset.search.toLowerCase();
+            const matches = searchableText.includes(query);
+
+            card.hidden = !matches;
+
+            if (matches) visible++;
+        });
+
+        count.textContent = `${visible} ${visible === 1 ? "university" : "universities"}`;
+        empty.hidden = visible > 0;
+    });
+});
+</script>
+{% endblock %}

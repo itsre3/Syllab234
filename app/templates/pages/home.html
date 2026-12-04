@@ -1,0 +1,76 @@
+{% extends "layouts/base.html" %}
+{% block title %}Syllab234 — Academic resources, within reach{% endblock %}
+{% block content %}
+<section class="hero container">
+    <div class="hero-content">
+        <span class="eyebrow">THE STUDENT RESOURCE NETWORK</span>
+        <h1>
+            Your academics.<br>
+            <span>Within reach.</span>
+        </h1>
+        <p class="hero-description">
+            Discover course materials, past questions and academic resources
+            from universities across Nigeria.
+        </p>
+        <div class="hero-actions">
+            <a href="/universities" class="button-primary">Explore universities <span>↗</span></a>
+            <a href="/materials" class="button-secondary">Browse materials</a>
+        </div>
+        <div class="hero-note">
+            <span class="status-dot"></span>
+            Built for students across Nigeria
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="visual-panel">
+            <div class="panel-top">
+                <span>ACADEMIC LIBRARY</span>
+                <span class="panel-indicator">● LIVE</span>
+            </div>
+            <div class="panel-search">
+                <span>⌕</span>
+                <span>Find a course or material...</span>
+                <span class="search-shortcut">⌘ K</span>
+            </div>
+            <div class="panel-label">RECENTLY EXPLORED</div>
+            <div class="course-item">
+                <div class="course-icon">CS</div>
+                <div><strong>Computer Science</strong><small>CSC 201 · 2 materials</small></div>
+                <span>↗</span>
+            </div>
+            <div class="course-item">
+                <div class="course-icon yellow">MT</div>
+                <div><strong>Mathematics</strong><small>MTH 202 · 4 materials</small></div>
+                <span>↗</span>
+            </div>
+            <div class="course-item">
+                <div class="course-icon silver">CH</div>
+                <div><strong>Chemistry</strong><small>CHM 101 · 3 materials</small></div>
+                <span>↗</span>
+            </div>
+            <div class="panel-footer">
+                <span>YOUR NEXT STUDY SESSION STARTS HERE.</span>
+                <span>✳</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="trust-strip">
+    <div class="container trust-content">
+        <span>ONE PLATFORM</span>
+        <span>HUNDREDS OF UNIVERSITIES</span>
+        <span>SHARED KNOWLEDGE</span>
+    </div>
+</section>
+<section class="intro-section container">
+    <div>
+        <span class="eyebrow">A BETTER WAY TO STUDY</span>
+        <h2>Everything you need to<br>stay ahead academically.</h2>
+    </div>
+    <p>
+        Find resources for your courses, learn from other students,
+        and contribute materials that make learning easier for everyone.
+    </p>
+</section>
+{% endblock %}
