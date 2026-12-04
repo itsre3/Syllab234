@@ -1,8 +1,12 @@
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
+from sqlalchemy.engine import make_url
 from app.config import settings
 
+url = make_url(settings.DATABASE_URL_POOLED)
+url = url.set(drivername="postgresql+asyncpg").difference_update_query(["sslmode", "channel_binding"])
+
 engine = create_async_engine(
-    settings.DATABASE_URL_POOLED,
+    url,
     echo=True,
     pool_pre_ping=True,
     pool_size=5,
